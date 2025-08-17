@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "DES Event Timer Tester",
+  "version": "1.0",
+  "description": "Manage event listeners and click emulation across browser tabs with real-time timer logging",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js", "overlay.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DES Event Timer Tester"
+  }
+}
